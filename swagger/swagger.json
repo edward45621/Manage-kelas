@@ -1,0 +1,120 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Informasi Kelas",
+    "version": "1.0.0",
+    "description": "API CRUD untuk manajemen informasi kelas"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/managekelas"
+    }
+  ],
+  "paths": {
+    "/api_kelas.php": {
+      "get": {
+        "summary": "Ambil semua kelas",
+        "responses": {
+          "200": {
+            "description": "List kelas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Kelas"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Tambah kelas baru",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Kelas"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kelas berhasil ditambahkan"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update kelas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Kelas"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kelas berhasil diperbarui"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Hapus kelas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kelas berhasil dihapus"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Kelas": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nama_kelas": {
+            "type": "string",
+            "example": "Mekanik"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["open", "close"],
+            "example": "open"
+          },
+          "jumlah_siswa": {
+            "type": "integer",
+            "example": 36
+          }
+        }
+      }
+    }
+  }
+}
